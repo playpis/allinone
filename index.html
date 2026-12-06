@@ -85,6 +85,24 @@
     <div class="change" id="gold-change"></div>
   </div>
 
+  <div class="card">
+    <div class="name">Chainlink</div>
+    <div class="price" id="link-price">--</div>
+    <div class="change" id="link-change"></div>
+  </div>
+
+  <div class="card">
+    <div class="name">Solana</div>
+    <div class="price" id="sol-price">--</div>
+    <div class="change" id="sol-change"></div>
+  </div>
+
+  <div class="card">
+    <div class="name">NEAR Protocol</div>
+    <div class="price" id="near-price">--</div>
+    <div class="change" id="near-change"></div>
+  </div>
+
   <div class="footer" id="time">Updating...</div>
 
 </div>
@@ -96,7 +114,13 @@ let last = {
   xmr: "--",
   xmr_24h: 0,
   gold: "--",
-  gold_24h: 0
+  gold_24h: 0,
+  link: "--",
+  link_24h: 0,
+  sol: "--",
+  sol_24h: 0,
+  near: "--",
+  near_24h: 0
 };
 
 async function loadData() {
@@ -111,6 +135,9 @@ async function loadData() {
   updateUI("btc", last.btc, last.btc_24h);
   updateUI("xmr", last.xmr, last.xmr_24h);
   updateUI("gold", last.gold, last.gold_24h);
+  updateUI("link", last.link, last.link_24h);
+  updateUI("sol", last.sol, last.sol_24h);
+  updateUI("near", last.near, last.near_24h);
 
   document.getElementById("time").innerText =
     "Updated: " + new Date().toLocaleTimeString();
