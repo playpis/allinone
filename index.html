@@ -103,6 +103,12 @@
     <div class="change" id="near-change"></div>
   </div>
 
+  <div class="card">
+    <div class="name">Hyperliquid</div>
+    <div class="price" id="hype-price">--</div>
+    <div class="change" id="hype-change"></div>
+  </div>
+
   <div class="footer" id="time">Updating...</div>
 
 </div>
@@ -120,7 +126,9 @@ let last = {
   sol: "--",
   sol_24h: 0,
   near: "--",
-  near_24h: 0
+  near_24h: 0,
+  hype: "--",
+  hype_24h: 0
 };
 
 async function loadData() {
@@ -138,6 +146,7 @@ async function loadData() {
   updateUI("link", last.link, last.link_24h);
   updateUI("sol", last.sol, last.sol_24h);
   updateUI("near", last.near, last.near_24h);
+  updateUI("hype", last.hype, last.hype_24h);
 
   document.getElementById("time").innerText =
     "Updated: " + new Date().toLocaleTimeString();

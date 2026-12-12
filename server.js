@@ -16,6 +16,8 @@ let cache = {
   sol_24h: 0,
   near: "--",
   near_24h: 0,
+  hype: "--",
+  hype_24h: 0,
   time: 0
 };
 
@@ -30,7 +32,7 @@ app.get("/api/price", async (req, res) => {
 
   try {
     const r = await fetch(
-      "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,monero,tether-gold,chainlink,solana,near&vs_currencies=usd&include_24hr_change=true"
+      "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,monero,tether-gold,chainlink,solana,near,hyperliquid&vs_currencies=usd&include_24hr_change=true"
     );
 
     const data = await r.json();
@@ -53,6 +55,9 @@ app.get("/api/price", async (req, res) => {
 
       near: data.near.usd,
       near_24h: data.near.usd_24h_change?.toFixed(2) ?? 0,
+
+      hype: data.hyperliquid.usd,
+      hype_24h: data.hyperliquid.usd_24h_change?.toFixed(2) ?? 0,
 
       time: now
     };
