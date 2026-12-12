@@ -60,6 +60,36 @@
       margin-top: 8px;
       text-align: center;
     }
+
+    /* Web / wide screens only: watch and phone keep the layout above */
+    @media (min-width: 560px) {
+      body {
+        padding-top: 32px;
+      }
+
+      .container {
+        width: 92%;
+        max-width: 640px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .card {
+        margin-bottom: 0;
+      }
+
+      .footer {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .container {
+        max-width: 960px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
   </style>
 </head>
 
